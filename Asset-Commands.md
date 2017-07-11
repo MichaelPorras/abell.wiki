@@ -38,6 +38,49 @@ curl -X POST http://<abell_ip:5000>/api/v1/asset \
 }
 ```
 ----------------------
+### Querying an asset
+The GET call will return an array of asset dictionaries matching the provided filter parameters.
+
+###### Parameters:
+```
+# Filter uses arguments in the URL
+.../api/v1/asset?type=server&key1=value1&key2=value2&...
+```
+###### Example:
+```
+curl -X GET 'http://<abell_ip:5000>/api/v1/asset?type=server&owner=rax' \
+  -H 'content-type: application/json'
+```
+
+###### Returns:
+```
+{
+  "code": 200,
+  "details": {
+    "query_params": {
+      "owner": "rax",
+      "type": "server"
+    }
+  },
+  "payload": [
+    {
+      "owner": "rax",
+      "type": "server",
+      "patches": "None",
+      "abell_id": "1",
+      "notes": "None",
+      "cloud": "rax_dfw"
+    }
+  ]
+}
+```
+###### Options:
+An array with specified_keys can be passed into the call which will return only those specified keys for the provided filter. This is useful when you only need a few keys from a very large object.
+```
+...api/v1/asset?type=server&specified_keys=[owner,abell_id]
+# Will return all matching assets, but containing only their owner and abell_id
+```
+----------------------
 ### Deleting asset
 This will remove an asset from abell. All assets matched by the required filter will be removed.
 
