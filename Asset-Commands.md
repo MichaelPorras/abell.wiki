@@ -81,6 +81,57 @@ An array with specified_keys can be passed into the call which will return only 
 # Will return all matching assets, but containing only their owner and abell_id
 ```
 ----------------------
+### Updating assets
+This request will update the values for the assets matching the provided filter.
+
+**NOTE** By default, this will operate on ONE EXISTING matching asset. If more than one asset match the filter, the request will return an error. If you would like to update multiple assets you can add the 'update_multiple_assets' option. 
+**NOTE** If there are no assets matching the provided update filter, you can elect to create a new asset by including the 'create_new_asset' flag. Type, owner, cloud and abell_id are still required to create an asset through this method. 
+
+###### Parameters:
+```
+{"filter":                    # (r) Filter dict to match assets
+     {"type": "asset_type",   # (r) Asset type must be a value in the filter
+      "abell_id":"5"},        # (o) Key/value pairs to match desired assets
+ "update":                    # (r) Dict containing the updates to be made to the asset
+     {"key1": "new_value",    # (o) Value to be updated (must have authorization to adjust value)  
+      "key2": "new_value}
+}
+```
+
+###### Example:
+This call will change the patch version to '57483' for the matched asset.
+```
+curl -X PUT http://<abell_ip:5000>/api/v1/asset \
+  -H 'content-type: application/json' \
+  -d '{"filter": {"type": "server","abell_id": "5"}, "update": {"patches": "57483"}}'
+```
+###### Returns:
+```
+{
+  "code": 200,
+  "details": {
+    "updated_keys": {
+      "patches": "57483"
+    },
+    "message": "1 matched, 1 modified",
+    "new_assets": null,
+    "updated_asset_ids": [
+      "5"
+    ]
+  },
+  "payload": null
+}
+```
+###### Options:
+To update many assets matching the specified filter, include the update_multiple_assets flag
+```
+PUT ...api/v1/asset?update_multiple_assets=true
+```
+To CREATE new assets on the fly set the create_new_asset flag
+```
+PUT ...api/v1/asset?update_multiple_assets=true
+```
+----------------------
 ### Deleting asset
 This will remove an asset from abell. All assets matched by the required filter will be removed.
 
