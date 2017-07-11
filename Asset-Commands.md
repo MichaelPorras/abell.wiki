@@ -38,7 +38,7 @@ curl -X POST http://<abell_ip:5000>/api/v1/asset \
 }
 ```
 ----------------------
-### Delete asset
+### Deleting asset
 This will remove an asset from abell. All assets matched by the required filter will be removed.
 
 ###### Parameters:
