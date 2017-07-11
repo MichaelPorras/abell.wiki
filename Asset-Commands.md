@@ -38,3 +38,34 @@ curl -X POST http://<abell_ip:5000>/api/v1/asset \
 }
 ```
 ----------------------
+### Delete asset
+This will remove an asset from abell. All assets matched by the required filter will be removed.
+
+###### Parameters:
+```
+{"filter":                    # (r) Filter dict to match assets
+     {"type": "asset_type",   # (r) Asset type must be a value in the filter
+	      "abell_id":"5"} # (o) Key/value pairs to match desired assets
+}
+```
+
+###### Example:
+```
+curl -X DELETE 'http://<abell_ip:5000>/api/v1/asset' \
+  -H 'content-type: application/json'
+  -d '{"filter": {"type": "server", "abell_id":"5"}}'
+```
+
+###### Returns:
+```
+{
+  "code": 200,
+  "details": {
+    "deleted_asset_ids": [
+      "5"
+    ],
+    "message": null
+  },
+  "payload": null
+}
+```
